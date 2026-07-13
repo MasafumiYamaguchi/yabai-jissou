@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iframe player</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="iframe-page">
+  <main class="iframe-player" data-mode="auto">
+    <div class="video-frame auto-frame iframe-auto-frame">
+      <video id="iframe-video" class="auto-video" controls playsinline preload="metadata" src="./variable-resolution.mp4"></video>
+    </div>
+    <div class="video-frame fixed-frame iframe-fixed-frame">
+      <video id="iframe-video-fixed" class="fixed-video" controls playsinline preload="metadata" src="./variable-resolution.mp4"></video>
+    </div>
+    <dl class="metrics" id="metrics-iframe"></dl>
+    <pre class="event-log" id="log-iframe">待機中…</pre>
+  </main>
+  <script src="./player.js"></script>
+</body>
+</html>

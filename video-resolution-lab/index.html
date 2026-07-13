@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>可変解像度動画プレイヤー検証</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">LOCAL VIDEO LAB</p>
+      <h1>可変解像度動画プレイヤー検証</h1>
+      <p class="lead">
+        640×360から320×240へ切り替わる小さなテスト動画を、表示方法ごとに比較します。
+        これはデコーダーを壊すための動画ではなく、レイアウトと<code>video.resize</code>イベントを観察するためのものです。
+      </p>
+      <div class="toolbar" aria-label="全体操作">
+        <button id="play-all" type="button">全て再生</button>
+        <button id="pause-all" type="button" class="secondary">全て停止</button>
+        <button id="reload-all" type="button" class="secondary">読み直す</button>
+        <label class="check"><input id="loop-all" type="checkbox"> ループ</label>
+      </div>
+    </header>
+
+    <section class="notice">
+      <strong>見どころ</strong>
+      <span>約3秒地点で動画の内部解像度が切り替わります。</span>
+      <span>プレイヤー枠が動くか、固定枠の中でレターボックスになるかを比較してください。</span>
+    </section>
+
+    <section class="player-grid">
+      <article class="card">
+        <div class="card-head">
+          <div><span class="tag">A</span><h2>Native / auto</h2></div>
+          <span class="badge">高さ自動</span>
+        </div>
+        <p class="description">通常の<code>&lt;video&gt;</code>。幅だけ指定し、高さは自然比率に任せます。</p>
+        <div class="video-frame auto-frame">
+          <video id="native-auto" class="auto-video" controls playsinline preload="metadata" src="./variable-resolution.mp4"></video>
+        </div>
+        <dl class="metrics" id="metrics-native-auto"></dl>
+        <pre class="event-log" id="log-native-auto">待機中…</pre>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><span class="tag">B</span><h2>Native / fixed</h2></div>
+          <span class="badge green">固定枠</span>
+        </div>
+        <p class="description">16:9の枠に固定。内部の比率が変わっても表示領域は変えません。</p>
+        <div class="video-frame fixed-frame">
+          <video id="native-fixed" class="fixed-video" controls playsinline preload="metadata" src="./variable-resolution.mp4"></video>
+        </div>
+        <dl class="metrics" id="metrics-native-fixed"></dl>
+        <pre class="event-log" id="log-native-fixed">待機中…</pre>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><span class="tag">C</span><h2>Canvas / fixed</h2></div>
+          <span class="badge purple">描画枠固定</span>
+        </div>
+        <p class="description">非表示のvideoからcanvasへ描画。プレイヤー枠は常に16:9です。</p>
+        <div class="video-frame fixed-frame canvas-frame">
+          <canvas id="video-canvas" width="960" height="540" aria-label="動画キャンバス表示"></canvas>
+          <span id="canvas-placeholder" class="canvas-placeholder">全て再生を押してください</span>
+          <video id="canvas-source" class="visually-hidden" playsinline preload="metadata" src="./variable-resolution.mp4"></video>
+        </div>
+        <dl class="metrics" id="metrics-canvas-source"></dl>
+        <pre class="event-log" id="log-canvas-source">待機中…</pre>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><span class="tag">D</span><h2>iframe / auto</h2></div>
+          <span class="badge orange">埋め込み</span>
+        </div>
+        <p class="description">iframeの内側でNative / autoを再生。iframe外枠は固定です。</p>
+        <div class="iframe-frame">
+          <iframe title="iframe内の可変高さプレイヤー" src="./player.html?mode=auto"></iframe>
+        </div>
+        <p class="iframe-note">iframeはデコーダーではなく、表示コンテナとして比較します。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><span class="tag">E</span><h2>iframe / fixed</h2></div>
+          <span class="badge orange">埋め込み</span>
+        </div>
+        <p class="description">iframeの内側で固定枠プレイヤーを再生します。</p>
+        <div class="iframe-frame">
+          <iframe title="iframe内の固定枠プレイヤー" src="./player.html?mode=fixed"></iframe>
+        </div>
+        <p class="iframe-note">外側のiframe自体は高さを変えず、内側だけがレターボックスになります。</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>テストファイル: <code>variable-resolution.mp4</code></span>
+      <span>外部通信なし</span>
+    </footer>
+  </main>
+  <script src="./player.js"></script>
+</body>
+</html>
